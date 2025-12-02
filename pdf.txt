@@ -1,0 +1,29 @@
+1)Când se folosesc imagini fără transparență (ex. JPG, BMP):
+  Textura acoperă complet obiectul.
+  Fundalul imaginii este opac.
+  Nu apar zone prin care se poate vedea scena din spate.
+Când se folosesc imagini cu transparență (ex. PNG cu canal alpha):
+  Zonele transparente ale texturii permit “vederea” obiectelor din spate.
+  Obiectul texturat poate părea decupat, având doar părțile opace vizibile.
+  Este necesară activarea blending-ului pentru a vedea corect transparența:
+  2)OpenGL nu încarcă imagini direct — aplicația trebuie să decodeze fișierele în memorie
+  3)În OpenGL culoarea obiectului se combină cu textura în funcție de modul de texturare.
+   OpenGL oferă moduri precum modulate, replace, decal
+   decal mode (culoarea texturii este folosită ca atare, aceasta fiind "aplicată" deasupra obiectului
+texturat);
+ replace mode (o variantă a decal mode);
+ modulația/scalarea culorii fragmentului (folosită mai ales pentru combinarea efectelor de lumină
+cu textura aplicată);
+blended mode (o constantă de culoare este "amestecată" cu fragmentul de texturat, modificând
+valoarea fragmentului de textură).
+4)Când iluminarea este DEZACTIVATĂ:
+Textura apare exact ca în fișierul imagine.
+Culorile sunt uniforme, fără umbre sau reflexii.
+Totul este “plat”.
+Intensitatea luminii nu afectează textura.
+
+Când iluminarea este ACTIVATĂ:
+Textura este modulată de lumina scenei.
+Apar diferențe de luminozitate în funcție de: poziția sursei de lumină,normalele suprafețelor,materialul obiectului.
+Zonele din umbră devin mai întunecate.
+Textura pare realistă, integrată într-un mediu 3D.
